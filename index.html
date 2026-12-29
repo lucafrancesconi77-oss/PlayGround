@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Rocket Kart Arena</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;font-family:Arial Rounded MT Bold,Inter,system-ui,sans-serif;color:white;touch-action:none}
+#game{display:block;width:100%;height:100%}
+.hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;text-shadow:0 2px 8px #000}
+.score{font-size:34px;font-weight:950;letter-spacing:3px}.score .blue{color:#46baff}.score .red{color:#ff5e68}.timer{font-size:15px;color:#eaf7ff;letter-spacing:2px}.boost{position:absolute;left:24px;bottom:26px;width:210px}.boostLabel{font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:6px}.boostTrack{height:14px;border:2px solid rgba(255,255,255,.8);border-radius:20px;background:rgba(0,0,0,.35);overflow:hidden}.boostFill{height:100%;width:70%;background:linear-gradient(90deg,#25c7ff,#b3f1ff);box-shadow:0 0 15px #54d7ff}.item{position:absolute;right:25px;bottom:20px;width:86px;height:86px;border-radius:22px;border:3px solid rgba(255,255,255,.85);background:rgba(9,25,48,.78);box-shadow:0 8px 25px rgba(0,0,0,.35);display:grid;place-items:center;font-size:46px}.itemName{position:absolute;right:25px;bottom:5px;font-size:10px;font-weight:900;letter-spacing:1px;text-align:center;width:86px}
+.menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(24,89,142,.15),rgba(3,8,16,.82));pointer-events:auto}.card{text-align:center}.brand{font-size:clamp(42px,7vw,82px);font-weight:1000;line-height:.82;text-transform:uppercase;letter-spacing:-4px;text-shadow:0 8px 25px rgba(0,0,0,.5)}.brand em{display:block;color:#55cfff;font-style:normal;-webkit-text-stroke:2px white}.brand span{color:#ffca45;-webkit-text-stroke:1px white}.start{margin-top:28px;border:0;border-radius:999px;padding:17px 34px;background:linear-gradient(135deg,#ffcf45,#ff7b35);color:#291400;font-weight:1000;font-size:18px;letter-shadow:0 2px #fff;box-shadow:0 10px 30px rgba(255,145,52,.35);cursor:pointer}.start:active{transform:scale(.96)}.controls{margin-top:16px;font-size:12px;color:#c9dfef}.hidden{display:none!important}
+.toast{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);font-size:28px;font-weight:1000;text-transform:uppercase;text-shadow:0 4px 15px #000;opacity:0}.toast.pop{animation:pop 1.2s ease}@keyframes pop{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}15%,65%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.touch{display:none;position:absolute;inset:0}.steer{position:absolute;left:15px;bottom:28px;width:150px;height:150px}.steer button,.action button{position:absolute;width:70px;height:70px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(10,33,55,.62);color:white;font-size:28px;font-weight:900}.left{left:0;top:40px}.right{right:0;top:40px}.action{position:absolute;right:16px;bottom:28px;width:150px;height:150px}.action button{width:76px;height:76px}.itemBtn{right:0;top:0;background:rgba(255,182,43,.7)!important}.boostBtn{left:0;bottom:0;background:rgba(45,194,255,.7)!important;font-size:14px}
+@media(pointer:coarse){.touch{display:block}.boost{left:175px;width:130px}.item,.itemName{display:none}}
+@media(max-width:600px){.top{top:10px}.score{font-size:24px}.boost{bottom:16px;left:15px;width:120px}.steer{transform:scale(.82);transform-origin:left bottom}.action{transform:scale(.82);transform-origin:right bottom}.brand{font-size:44px}.controls{font-size:10px}}
+</style></head>
+<body>
+<canvas id="game"></canvas>
+<div class="hud">
+<div class="top"><div class="score"><span class="blue" id="blueScore">0</span> <span class="timer" id="timer">3:00</span> <span class="red" id="redScore">0</span></div></div>
+<div class="boost"><div class="boostLabel">BOOST</div><div class="boostTrack"><div class="boostFill" id="boostFill"></div></div></div>
+<div class="item" id="item">❓</div><div class="itemName" id="itemName">ITEM BOX</div><div class="toast" id="toast">GO!</div>
+<div class="touch"><div class="steer"><button class="left" data-key="ArrowLeft">◀</button><button class="right" data-key="ArrowRight">▶</button></div><div class="action"><button class="itemBtn" id="touchItem">✦</button><button class="boostBtn" data-key=" ">BOOST</button></div></div>
+</div>
+<div class="menu" id="menu"><div class="card"><div class="brand">Rocket <em>Kart <span>Arena</span></em></div><button class="start" id="start">START MATCH</button><div class="controls">WASD / ARROWS · SPACE BOOST · E ITEM</div></div></div>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');let W,H,DPR;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',resize);resize();
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowleft','arrowright','arrowup','arrowdown'].includes(e.key.toLowerCase()))e.prevent.preventDefault?.()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key.toLowerCase();const on=e=>{e.preventDefault();keys[k]=true};const off=e=>{e.preventDefault();keys[k]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off)});
+let playing=false,last=0,match=180,scoreBlue=0,scoreRed=0,shake=0,toy=0;
+const field={w:900,h:560};
+let car={x:-280,y:0,a:0,v:0,boost:65,item:null,boosting:false,spin:0};
+let ball={x:0,y:0,vx:0,vy:0,r:24};
+let ai={x:280,y:0,a:Math.PI,v:0,boost:55,spin:0};
+const boxes=[{x:-180,y:-180,taken:0},{x:180,y:-180,taken:0},{x:-180,y:180,taken:0},{x:180,y:180,taken:0}];
+const items=['MISSILE','BANANA','SHIELD','BOOST'];
+function resetKickoff(){car.x=-290;car.y=0;car.a=0;car.v=0;ai.x=290;ai.y=0;ai.a=Math.PI;ai.v=0;ball.x=0;ball.y=0;ball.vx=0;ball.vy=0}
+function worldToScreen(x,y,z=0){const horizon=H*.36,scale=Math.min(W/field.w,H/field.h)*1.08;return{x:W/2+x*scale,y:horizon+(y-0)*scale*.72-z*scale}}
+function drawPitch(){ctx.fillStyle='#071627';ctx.fillRect(0,0,W,H);const horizon=H*.36;let sky=ctx.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,'#071326');sky.addColorStop(1,'#12395a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,horizon);ctx.fillStyle='#dbeafa';for(let i=0;i<18;i++){ctx.globalAlpha=.15+(i%3)*.08;ctx.beginPath();ctx.arc((i*173+toy*.08)% (W+200)-100,horizon*.15+(i%5)*38,20+(i%4)*12,0,7);ctx.fill()}ctx.globalAlpha=1;
+// 3D floor grid and pitch
+const s=Math.min(W/field.w,H/field.h)*1.08;const tl=worldToScreen(-field.w/2,-field.h/2),tr=worldToScreen(field.w/2,-field.h/2),br=worldToScreen(field.w/2,field.h/2),bl=worldToScreen(-field.w/2,field.h/2);
+ctx.save();ctx.beginPath();ctx.moveTo(tl.x,tl.y);ctx.lineTo(tr.x,tr.y);ctx.lineTo(br.x,br.y);ctx.lineTo(bl.x,bl.y);ctx.closePath();ctx.clip();let grad=ctx.createLinearGradient(0,horizon,0,H);grad.addColorStop(0,'#168bb1');grad.addColorStop(1,'#20a5b2');ctx.fillStyle=grad;ctx.fillRect(0,horizon,W,H-horizon);ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;for(let x=-450;x<=450;x+=50){let p1=worldToScreen(x,-280),p2=worldToScreen(x,280);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke()}for(let y=-280;y<=280;y+=50){let p1=worldToScreen(-450,y),p2=worldToScreen(450,y);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke()}ctx.restore();
+ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(tl.x,tl.y);ctx.lineTo(tr.x,tr.y);ctx.lineTo(br.x,br.y);ctx.lineTo(bl.x,bl.y);ctx.closePath();ctx.stroke();let c=worldToScreen(0,0);ctx.beginPath();ctx.ellipse(c.x,c.y,80*s*.72,35*s*.72,0,0,7);ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=4;ctx.stroke();ctx.beginPath();ctx.moveTo(c.x,c.y-40*s*.72);ctx.lineTo(c.x,c.y+40*s*.72);ctx.stroke();
+// goals
+for(const side of [-1,1]){let x=side*field.w/2;let g1=worldToScreen(x,-90),g2=worldToScreen(x,90),back=worldToScreen(x+side*35,-90),back2=worldToScreen(x+side*35,90);ctx.fillStyle=side<0?'rgba(65,177,255,.25)':'rgba(255,88,99,.25)';ctx.strokeStyle=side<0?'#55caff':'#ff6570';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(g1.x,g1.y);ctx.lineTo(g2.x,g2.y);ctx.lineTo(back2.x,back2.y);ctx.lineTo(back.x,back.x&&back.y);ctx.closePath();ctx.fill();ctx.stroke();ctx.lineWidth=2;for(let y=-80;y<=80;y+=40){let p=worldToScreen(x,y),q=worldToScreen(x+side*35,y);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+// boost pads
+for(let x=-320;x<=320;x+=160){for(let y of [-220,220]){let p=worldToScreen(x,y);ctx.fillStyle='rgba(255,214,70,.85)';ctx.beginPath();ctx.moveTo(p.x-12,p.y-8);ctx.lineTo(p.x+12,p.y-8);ctx.lineTo(p.x,p.y+12);ctx.closePath();ctx.fill()}}
+}
+function drawCar(o,player=false){let p=worldToScreen(o.x,o.y,12),s=Math.min(W/field.w,H/field.h)*1.08;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-o.a);ctx.scale(s*.115,s*.115);if(o.spin>0)ctx.rotate(Math.sin(toy*.03*o.spin)*.35);ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,18,48,18,0,0,7);ctx.fill();ctx.fillStyle=player?'#209ed7':'#dc4c62';roundRect(-38,-22,76,44,12);ctx.fill();ctx.fillStyle='#fff';roundRect(-25,-17,50,34,8);ctx.fill();ctx.fillStyle=player?'#58d2ff':'#ff8b95';roundRect(-34,-27,68,16,7);ctx.fill();ctx.fillStyle='#16283a';ctx.beginPath();ctx.ellipse(8,0,14,20,0,0,7);ctx.fill();ctx.fillStyle='#111';for(let x of [-29,29])for(let y of [-24,24]){ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill()}ctx.fillStyle=o.boosting?'#fff5a8':'#6de7ff';ctx.beginPath();ctx.moveTo(-38,-8);ctx.lineTo(-62,-2);ctx.lineTo(-38,8);ctx.closePath();ctx.fill();ctx.restore();}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+function drawBall(){let p=worldToScreen(ball.x,ball.y,24+Math.abs(ball.vx+ball.vy)*.05),s=Math.min(W/field.w,H/field.h)*1.08,r=24*s*.115;ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(p.x,p.y+20*s*.115,r*1.5,r*.35,0,0,7);ctx.fill();ctx.fillStyle='#e9edf1';ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();ctx.strokeStyle='#2b3845';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,r*.75,0,7);ctx.stroke();ctx.fillStyle='#5bd3ff';ctx.beginPath();ctx.arc(p.x,p.y,r*.28,0,7);ctx.fill();}
+function drawBox(b){if(b.taken>0)return;let p=worldToScreen(b.x,b.y,18),pulse=1+Math.sin(toy*.06)*.08;ctx.save();ctx.translate(p.x,p.y);ctx.scale(pulse,pulse);ctx.fillStyle='#f2bb35';ctx.strokeStyle='#fff08a';ctx.lineWidth=3;ctx.beginPath();ctx.rect(-15,-15,30,30);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 23px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',0,2);ctx.restore()}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function update(dt){if(!playing)return;match-=dt;if(match<=0){playing=false;document.getElementById('menu').classList.remove('hidden');document.querySelector('.start').textContent=scoreBlue===scoreRed?'SUDDEN DEATH':(scoreBlue>scoreRed?'BLUE WINS':'RED WINS')};
+let steer=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);let forward=(keys.arrowup||keys.w?1:0)-(keys.arrowdown||keys.s?1:0);let boosting=keys[' ']&&car.boost>0;car.boosting=boosting;if(forward){car.v+=forward*(boosting?480:310)*dt;if(boosting)car.boost-=24*dt}else car.v*=Math.pow(.985,dt*60);car.v*=Math.pow(boosting?.995:.988,dt*60);car.v=clamp(car.v,-180,380+(boosting?200:0));car.a+=steer*dt*(1.7*(.35+Math.abs(car.v)/300));car.x+=Math.cos(car.a)*car.v*dt;car.y+=Math.sin(car.a)*car.v*dt;if(boosting&&Math.random()<.25){}
+if(car.boost<100&&Math.abs(car.v)>20)car.boost+=3*dt;if(keys.e&&!car.itemLock)useItem();if(keys.e)car.itemLock=true;else car.itemLock=false;
+// AI chase/strategic ball
+let dx=ball.x-ai.x,dy=ball.y-ai.y,ta=Math.atan2(dy,dx),diff=((ta-ai.a+Math.PI*3)%(Math.PI*2))-Math.PI;ai.a+=clamp(diff,-2.2,2.2)*dt*1.15;ai.v=clamp(ai.v+180*dt,-100,250);ai.x+=Math.cos(ai.a)*ai.v*dt;ai.y+=Math.sin(ai.a)*ai.v*dt;
+// boundaries & goals
+for(const o of [car,ai]){o.x=clamp(o.x,-field.w/2+25,field.w/2-25);o.y=clamp(o.y,-field.h/2+25,field.h/2-25)}
+if(car.spin>0)car.spin-=dt;
+// ball physics
+dx=ball.x-car.x;dy=ball.y-car.y;let dist=Math.hypot(dx,dy);if(dist<ball.r+24){ball.vx+=(dx/dist)*(300+Math.abs(car.v)*1.2);ball.vy+=(dy/dist)*(300+Math.abs(car.v)*1.2);shake=4}
+dx=ball.x-ai.x;dy=ball.y-ai.y;dist=Math.hypot(dx,dy);if(dist<ball.r+24){ball.vx+=(dx/dist)*(260+Math.abs(ai.v));ball.vy+=(dy/dist)*(260+Math.abs(ai.v));shake=3}
+ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.vx*=.988;ball.vy*=.988;if(ball.x<-field.w/2+18||ball.x>field.w/2-18){if(Math.abs(ball.y)<95){if(ball.x<0){scoreRed++;goal('RED SCORES!')}else{scoreBlue++;goal('BLUE SCORES!')}}else{ball.x=clamp(ball.x,-field.w/2+18,field.w/2-18);ball.vx*=-.75}}if(ball.y<-field.h/2+18||ball.y>field.h/2-18){ball.y=clamp(ball.y,-field.h/2+18,field.h/2-18);ball.vy*=-.75}
+for(const b of boxes){if(b.taken>0){b.taken-=dt}else if(Math.hypot(car.x-b.x,car.y-b.y)<38){b.taken=8;car.item=items[Math.floor(Math.random()*items.length)];updateItem()}}
+for(const [x,y] of [[-320,-220],[-320,220],[0,-220],[0,220],[320,-220],[320,220]])if(Math.hypot(car.x-x,car.y-y)<50)car.boost=Math.min(100,car.boost+28*dt);
+shake*=.88;toy+=dt*60;document.getElementById('boostFill').style.width=car.boost+'%';document.getElementById('blueScore').textContent=scoreBlue;document.getElementById('redScore').textContent=scoreRed;document.getElementById('timer').textContent=Math.floor(match/60)+':'+String(Math.ceil(match%60)).padStart(2,'0')}
+function goal(text){toast(text);resetKickoff();setTimeout(()=>{},700)}
+function toast(text){let t=document.getElementById('toast');t.textContent=text;t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+function updateItem(){let map={MISSILE:'🚀',BANANA:'🍌',SHIELD:'🛡️',BOOST:'⚡'};document.getElementById('item').textContent=car.item?map[car.item]:'❓';document.getElementById('itemName').textContent=car.item||'ITEM BOX'}
+function useItem(){if(!car.item)return;let i=car.item;car.item=null;updateItem();if(i==='BANANA'){ai.spin=1.8;toast('BANANA!')}if(i==='BOOST'){car.boost=100;car.v=Math.max(car.v,400);toast('BOOST!')}if(i==='SHIELD'){car.boost=Math.min(100,car.boost+35);toast('SHIELD!')}if(i==='MISSILE'){let dx=ai.x-ball.x,dy=ai.y-ball.y;ball.vx+=-dx*2.5;ball.vy+=-dy*2.5;toast('MISSILE!')}}
+document.getElementById('touchItem').addEventListener('pointerdown',e=>{e.preventDefault();useItem()});
+document.getElementById('start').addEventListener('click',()=>{document.getElementById('menu').classList.add('hidden');playing=true;resetKickoff();match=180;scoreBlue=0;scoreRed=0;toast('GO!')});
+function loop(t){let dt=Math.min(.033,(t-last)/1000||0);last=t;update(dt);ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);drawPitch();[...boxes].sort((a,b)=>a.y-b.y).forEach(drawBox);drawCar(ai,false);drawCar(car,true);drawBall();ctx.restore();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>
