@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101c21">
+  <title>Vigili del Fuoco — 112</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Gioco di guida dei vigili del fuoco"></canvas>
+    <div class="topbar">
+      <div class="brand"><div class="brand-mark">115</div><div><b>VIGILI DEL FUOCO</b><span>COMANDO PROVINCIALE · ITALIA</span></div></div>
+      <div class="top-center"><i class="live-dot"></i><span id="clock">08:42</span><em>IN SERVIZIO</em></div>
+      <button class="icon-button" id="soundBtn" aria-label="Attiva o disattiva audio" title="Audio">♫</button>
+    </div>
+
+    <section class="mission-card" id="missionCard">
+      <div class="mission-kicker"><span class="pulse"></span><span id="missionStatus">CENTRALE 112 · CHIAMATA IN ARRIVO</span><span class="call-number" id="callNumber">#001</span></div>
+      <div class="mission-main"><div class="incident-icon" id="incidentIcon">⌂</div><div class="mission-copy"><h1 id="missionTitle">Incendio in abitazione</h1><p id="missionAddress">Via delle Magnolie 24 · Centro</p></div><div class="mission-distance"><strong id="distance">—</strong><small>METRI</small></div></div>
+      <div class="mission-foot"><span class="severity"><i></i><b id="severityText">PRIORITÀ ALTA</b></span><span class="support-line" id="supportLine">RICHIESTO: AS · AUTOSCALA</span></div>
+    </section>
+
+    <aside class="right-rail">
+      <div class="mini-map-card"><div class="rail-label">QUADRO OPERATIVO <span>LIVE</span></div><canvas id="minimap" width="180" height="142"></canvas><div class="map-legend"><i class="you-dot"></i> APS <i class="target-dot"></i> INTERVENTO</div></div>
+      <div class="fleet-card"><div class="rail-label">CONVOGLIO <span id="fleetCount">01 MEZZO</span></div><div class="fleet-row active"><span class="fleet-light"></span><b>APS</b><span>Iveco Super City</span><i>IN GUIDA</i></div><div id="supportVehicles"></div></div>
+      <div class="tip-card"><span class="tip-icon">✦</span><span id="tipText">Segui il segnalatore e raggiungi l’intervento.</span></div>
+    </aside>
+
+    <div class="bottom-left"><div class="speed-card"><div class="speed-reading"><strong id="speed">0</strong><small>km/h</small></div><div class="speed-label">VELOCITÀ</div><div class="speed-meter"><i id="speedFill"></i></div></div><div class="status-pill"><span class="status-led"></span><span id="statusText">PRONTO IN PARTENZA</span></div></div>
+    <div class="bottom-right">
+      <div class="action-hint" id="actionHint">RAGGIUNGI IL PUNTO ROSSO</div>
+      <button class="action-button" id="actionBtn"><span class="action-symbol">✦</span><span id="actionLabel">INTERVENTO</span><small id="actionSub">ATTENDI</small></button>
+    </div>
+    <div class="controls-help" id="controlsHelp"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> guida <span>·</span> <kbd>SPAZIO</kbd> sirena</div>
+    <div class="touch-controls" id="touchControls"><div class="joystick" id="joystick"><div class="joy-knob" id="joyKnob"></div></div><div class="pedals"><button id="brakeBtn" class="pedal brake">FRENO</button><button id="gasBtn" class="pedal gas">ACCELERA</button></div></div>
+    <button class="siren-button" id="sirenBtn"><span>◉</span> SIRENA</button>
+
+    <div class="call-overlay" id="callOverlay"><div class="call-panel"><div class="call-badge"><span>112</span></div><div class="call-caption">CENTRALE OPERATIVA</div><h2>Nuova emergenza</h2><p id="callDescription">Incendio segnalato in città.</p><div class="call-meta"><span>● PRIORITÀ ALTA</span><span id="callSupport">SUPPORTO DISPONIBILE</span></div><button id="acceptCall">PRENDI IN CARICO <span>↗</span></button><div class="dispatch-note">APS richiesta per ogni intervento</div></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="start-overlay" id="startOverlay"><div class="start-card"><div class="start-emblem">✦<b>115</b></div><div class="eyebrow">DISTACCAMENTO SAN MARTINO</div><h2>Una città.<br><span>Ogni chiamata conta.</span></h2><p>Al volante dell’APS, rispondi al 112, raggiungi l’emergenza e fai rientro in caserma. La squadra di supporto ti seguirà.</p><button id="startBtn">INIZIA IL TURNO <span>→</span></button><div class="start-foot"><span>◉ CONTROLLO TATTILE</span><span>⌨ WASD / FRECCE</span></div></div></div>
+    <div class="complete-overlay" id="completeOverlay"><div class="complete-card"><div class="complete-check">✓</div><div class="eyebrow">INTERVENTO CONCLUSO</div><h2>Ottimo lavoro,<br><span>caposquadra.</span></h2><p id="completeCopy">Emergenza gestita con successo.</p><div class="score-row"><div><b id="scoreValue">+250</b><small>PUNTI TURNO</small></div><div><b id="missionValue">01</b><small>MISSIONI SVOLTE</small></div></div><button id="continueBtn">RIPARTI PER LA CASERMA <span>→</span></button></div></div>
+    <div class="return-banner" id="returnBanner"><span>✓</span><div><b>INTERVENTO RISOLTO</b><small>Rientra alla caserma per il prossimo allarme</small></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
