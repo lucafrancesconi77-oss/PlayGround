@@ -21,36 +21,36 @@ const rx=w*.86,ry=h*.51;ctx.fillStyle='#e6d9bb';ctx.fillRect(rx-20,ry,40,27);ctx
 ctx.strokeStyle='#b8a377';ctx.lineWidth=Math.max(9,w*.018);ctx.beginPath();ctx.moveTo(w*.03,h*.96);ctx.bezierCurveTo(w*.34,h*.72,w*.48,h*.96,w*.69,h*.76);ctx.stroke();
 // fire and smoke
 fires.forEach((f,i)=>{if(f.out)return;const x=f.x*w,y=f.y*h,fl=.8+Math.sin(t*.009+i*2)*.16+Math.random()*.09;ctx.fillStyle='#24292770';for(let j=0;j<4;j++){const sy=y-10-j*13-((t*.012+j*9)%12);ctx.beginPath();ctx.arc(x+Math.sin(t*.001+j)*7,sy,7+j*3,0,7);ctx.fill()}for(let j=0;j<4;j++){ctx.fillStyle=j%2?'#ff8b38':'#ffce59';ctx.beginPath();ctx.ellipse(x+(Math.random()-.5)*8,y-7-j*10,5*fl,10*fl,0,0,7);ctx.fill()}ctx.fillStyle='#ff623c';ctx.beginPath();ctx.ellipse(x,y,15*f.size,5*f.size,0,0,7);ctx.fill();});
-// fire engine — compact European pumper, roll-up grey lockers
+// fire engine — 2D stylized Italian MAN TGM APS/ABP silhouette
 const px=playerX*w,py=h*.8,s=Math.max(.92,Math.min(1.55,w/760));
-ctx.fillStyle='#10171955';ctx.beginPath();ctx.ellipse(px,py+16*s,54*s,7*s,0,0,7);ctx.fill();
-// continuous red superstructure
-ctx.fillStyle='#b92d25';rounded(px-43*s,py-42*s,75*s,46*s,3*s);
-ctx.fillStyle='#dc3529';ctx.fillRect(px-40*s,py-39*s,69*s,40*s);
-// dark lower skirt and European bumper
-ctx.fillStyle='#9d241f';ctx.fillRect(px-40*s,py-5*s,72*s,5*s);ctx.fillStyle='#a9aaa2';ctx.fillRect(px-43*s,py+1*s,76*s,5*s);ctx.fillStyle='#d9d6c9';ctx.fillRect(px-45*s,py+5*s,16*s,3*s);
-// short European crew cab
-ctx.fillStyle='#be3026';ctx.beginPath();ctx.moveTo(px+20*s,py-42*s);ctx.lineTo(px+39*s,py-42*s);ctx.lineTo(px+53*s,py-27*s);ctx.lineTo(px+53*s,py-1*s);ctx.lineTo(px+20*s,py-1*s);ctx.closePath();ctx.fill();
-ctx.fillStyle='#dc392d';ctx.beginPath();ctx.moveTo(px+23*s,py-39*s);ctx.lineTo(px+37*s,py-39*s);ctx.lineTo(px+48*s,py-27*s);ctx.lineTo(px+48*s,py-5*s);ctx.lineTo(px+23*s,py-5*s);ctx.closePath();ctx.fill();
-// split windscreen and rear cab window
-ctx.fillStyle='#26383d';ctx.beginPath();ctx.moveTo(px+25*s,py-36*s);ctx.lineTo(px+36*s,py-36*s);ctx.lineTo(px+45*s,py-26*s);ctx.lineTo(px+45*s,py-11*s);ctx.lineTo(px+25*s,py-11*s);ctx.closePath();ctx.fill();ctx.strokeStyle='#a8b4b1';ctx.lineWidth=1*s;ctx.beginPath();ctx.moveTo(px+35*s,py-35*s);ctx.lineTo(px+35*s,py-12*s);ctx.stroke();ctx.fillStyle='#82969a';ctx.beginPath();ctx.moveTo(px+27*s,py-33*s);ctx.lineTo(px+33*s,py-33*s);ctx.lineTo(px+33*s,py-14*s);ctx.lineTo(px+27*s,py-14*s);ctx.closePath();ctx.fill();
-// red cab door with side mirror
-ctx.strokeStyle='#9d251f';ctx.lineWidth=1*s;ctx.strokeRect(px+25*s,py-38*s,19*s,30*s);ctx.fillStyle='#172326';ctx.fillRect(px+20*s,py-29*s,7*s,3*s);ctx.fillRect(px+17*s,py-30*s,5*s,5*s);ctx.fillStyle='#e9e5d7';ctx.fillRect(px+28*s,py-18*s,11*s,2*s);
-// grey roll-up shutters on left and rear body
-for(let i=0;i<3;i++){const bx=px-37*s+i*11*s;ctx.fillStyle='#aeb2ad';rounded(bx,py-31*s,9*s,18*s,1*s);ctx.fillStyle='#8f948f';for(let j=0;j<4;j++)ctx.fillRect(bx+1*s,py-29*s+j*4*s,7*s,1*s);ctx.fillStyle='#343d3c';ctx.fillRect(bx+3*s,py-16*s,3*s,1*s)}
-ctx.fillStyle='#aeb2ad';rounded(px+1*s,py-31*s,15*s,18*s,1*s);ctx.fillStyle='#8f948f';for(let j=0;j<4;j++)ctx.fillRect(px+2*s,py-29*s+j*4*s,13*s,1*s);
-// VIGILI wording, no Italian flag
-ctx.fillStyle='#f2efdf';ctx.font=`800 ${9*s}px system-ui,sans-serif`;ctx.textAlign='center';ctx.fillText('VIGILI',px-10*s,py-34*s);ctx.fillStyle='#e9e4d4';ctx.font=`700 ${6*s}px system-ui,sans-serif`;ctx.fillText('DEL FUOCO',px-10*s,py-8*s);ctx.textAlign='left';
-// low roof equipment and blue lamp bar
-ctx.fillStyle='#d9d9ce';rounded(px-31*s,py-47*s,61*s,5*s,2*s);ctx.fillStyle='#c7c9c1';rounded(px-33*s,py-44*s,65*s,4*s,1*s);ctx.fillStyle='#1d3152';rounded(px+14*s,py-43*s,23*s,5*s,2*s);ctx.fillStyle='#4d98c7';ctx.fillRect(px+16*s,py-42*s,10*s,3*s);ctx.fillStyle='#2f78ad';ctx.fillRect(px+26*s,py-42*s,9*s,3*s);ctx.fillStyle='#dfeafa';ctx.fillRect(px+20*s,py-43*s,3*s,1*s);
-// ladder in grey/aluminium
-ctx.strokeStyle='#d8d9d2';ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(px-30*s,py-44*s);ctx.lineTo(px+27*s,py-44*s);ctx.moveTo(px-30*s,py-39*s);ctx.lineTo(px+27*s,py-39*s);ctx.stroke();ctx.lineWidth=1*s;for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(px-28*s+i*7*s,py-44*s);ctx.lineTo(px-28*s+i*7*s,py-39*s);ctx.stroke()}
-// grille and chassis details
-ctx.fillStyle='#a9aba3';ctx.fillRect(px+43*s,py-20*s,10*s,15*s);ctx.fillStyle='#303735';for(let i=0;i<4;i++)ctx.fillRect(px+44*s+i*2*s,py-18*s,1*s,11*s);ctx.fillStyle='#bfc1b9';ctx.fillRect(px+49*s,py-1*s,14*s,4*s);ctx.fillStyle='#ece7d5';ctx.fillRect(px+54*s,py-8*s,5*s,5*s);
-// hose outlet and steps
-ctx.fillStyle='#d9d7ca';ctx.beginPath();ctx.arc(px-39*s,py-12*s,3*s,0,7);ctx.fill();ctx.fillStyle='#7f2923';ctx.beginPath();ctx.arc(px-39*s,py-12*s,1.4*s,0,7);ctx.fill();ctx.fillStyle='#171d1c';ctx.fillRect(px+3*s,py-1*s,11*s,3*s);
-// wheels
-for(const ox of [-25,29]){ctx.fillStyle='#111817';ctx.beginPath();ctx.arc(px+ox*s,py+8*s,11*s,0,7);ctx.fill();ctx.fillStyle='#555d5a';ctx.beginPath();ctx.arc(px+ox*s,py+8*s,6*s,0,7);ctx.fill();ctx.fillStyle='#d2d1c3';ctx.beginPath();ctx.arc(px+ox*s,py+8*s,2.5*s,0,7);ctx.fill()}
+ctx.fillStyle='#10171955';ctx.beginPath();ctx.ellipse(px,py+17*s,58*s,8*s,0,0,7);ctx.fill();
+// European MAN TGM chassis and four-square body
+ctx.fillStyle='#1a2020';ctx.fillRect(px-42*s,py-2*s,98*s,8*s);
+ctx.fillStyle='#b82a25';ctx.beginPath();ctx.moveTo(px-43*s,py-38*s);ctx.lineTo(px+31*s,py-38*s);ctx.lineTo(px+48*s,py-27*s);ctx.lineTo(px+48*s,py-3*s);ctx.lineTo(px-43*s,py-3*s);ctx.closePath();ctx.fill();
+// rear equipment module
+ctx.fillStyle='#cf3027';rounded(px-43*s,py-45*s,72*s,46*s,2*s);ctx.fillStyle='#df382b';ctx.fillRect(px-40*s,py-42*s,66*s,40*s);
+// aluminium grey roll-up shutters, APS layout
+for(let i=0;i<4;i++){const bx=px-39*s+i*16*s;ctx.fillStyle='#858d89';rounded(bx,py-32*s,14*s,21*s,1*s);ctx.fillStyle='#aeb3ae';ctx.fillRect(bx+1*s,py-30*s,12*s,17*s);ctx.fillStyle='#777f7b';for(let j=0;j<5;j++)ctx.fillRect(bx+1*s,py-29*s+j*3.4*s,12*s,1*s);ctx.fillStyle='#d9dbd4';ctx.fillRect(bx+5*s,py-14*s,5*s,1*s)}
+// rear frame and red/white chevrons, kept logo-free
+ctx.fillStyle='#b02a25';ctx.fillRect(px-43*s,py-6*s,72*s,7*s);ctx.fillStyle='#f1eee1';ctx.fillRect(px-40*s,py-7*s,66*s,3*s);ctx.fillStyle='#cfd1c8';for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(px-38*s+i*9*s,py-4*s);ctx.lineTo(px-31*s+i*9*s,py-4*s);ctx.lineTo(px-38*s+i*9*s,py+2*s);ctx.lineTo(px-45*s+i*9*s,py+2*s);ctx.closePath();ctx.fill()}
+// compact MAN TGM forward-control cab, high and upright
+ctx.fillStyle='#bb2c25';ctx.beginPath();ctx.moveTo(px+25*s,py-46*s);ctx.lineTo(px+43*s,py-42*s);ctx.lineTo(px+50*s,py-31*s);ctx.lineTo(px+52*s,py-3*s);ctx.lineTo(px+24*s,py-3*s);ctx.closePath();ctx.fill();ctx.fillStyle='#dc382b';ctx.beginPath();ctx.moveTo(px+28*s,py-43*s);ctx.lineTo(px+41*s,py-40*s);ctx.lineTo(px+47*s,py-30*s);ctx.lineTo(px+47*s,py-5*s);ctx.lineTo(px+28*s,py-5*s);ctx.closePath();ctx.fill();
+// black MAN-style wide grille and bumper
+ctx.fillStyle='#252d2c';rounded(px+35*s,py-27*s,17*s,22*s,2*s);ctx.fillStyle='#d8d4c5';ctx.fillRect(px+38*s,py-22*s,11*s,9*s);ctx.fillStyle='#303735';for(let i=0;i<5;i++)ctx.fillRect(px+37*s+i*3*s,py-20*s,1.4*s,11*s);ctx.fillStyle='#151a19';ctx.fillRect(px+29*s,py-1*s,25*s,7*s);ctx.fillStyle='#d8d8cc';ctx.fillRect(px+44*s,py-3*s,8*s,4*s);
+// dark large windscreen and split side window
+ctx.fillStyle='#27383c';ctx.beginPath();ctx.moveTo(px+29*s,py-40*s);ctx.lineTo(px+41*s,py-38*s);ctx.lineTo(px+46*s,py-29*s);ctx.lineTo(px+46*s,py-18*s);ctx.lineTo(px+29*s,py-18*s);ctx.closePath();ctx.fill();ctx.fillStyle='#71858a';ctx.beginPath();ctx.moveTo(px+31*s,py-38*s);ctx.lineTo(px+38*s,py-37*s);ctx.lineTo(px+38*s,py-20*s);ctx.lineTo(px+31*s,py-20*s);ctx.closePath();ctx.fill();ctx.strokeStyle='#aeb6b2';ctx.lineWidth=1*s;ctx.beginPath();ctx.moveTo(px+38*s,py-37*s);ctx.lineTo(px+38*s,py-19*s);ctx.stroke();
+// cab door and steps
+ctx.strokeStyle='#94251f';ctx.lineWidth=1*s;ctx.strokeRect(px+28*s,py-42*s,18*s,32*s);ctx.fillStyle='#242b2a';ctx.fillRect(px+29*s,py-20*s,16*s,2*s);ctx.fillStyle='#171d1c';ctx.fillRect(px+26*s,py-2*s,18*s,3*s);ctx.fillStyle='#747c78';ctx.fillRect(px+30*s,py+1*s,10*s,2*s);
+// mirrors
+ctx.fillStyle='#252b2a';ctx.fillRect(px+23*s,py-31*s,7*s,3*s);ctx.fillRect(px+20*s,py-32*s,5*s,7*s);ctx.fillRect(px+47*s,py-31*s,7*s,3*s);
+// blue-only European warning bar
+ctx.fillStyle='#182d4d';rounded(px+29*s,py-50*s,18*s,5*s,2*s);ctx.fillStyle='#3982ba';ctx.fillRect(px+31*s,py-49*s,6*s,3*s);ctx.fillStyle='#4d9bd2';ctx.fillRect(px+39*s,py-49*s,6*s,3*s);ctx.fillStyle='#b9daf0';ctx.fillRect(px+34*s,py-50*s,3*s,1*s);
+// roof pump locker and compact ladder
+ctx.fillStyle='#bfc3bc';rounded(px-35*s,py-50*s,57*s,6*s,2*s);ctx.fillStyle='#707a76';ctx.fillRect(px-31*s,py-44*s,49*s,4*s);ctx.strokeStyle='#d5d7d0';ctx.lineWidth=1*s;for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(px-29*s+i*7*s,py-50*s);ctx.lineTo(px-29*s+i*7*s,py-44*s);ctx.stroke()}
+// red rear lamps and body handles
+ctx.fillStyle='#f4e7b5';ctx.fillRect(px-41*s,py-14*s,4*s,7*s);ctx.fillStyle='#7f1f1b';ctx.fillRect(px-38*s,py-13*s,3*s,3*s);ctx.fillStyle='#202625';ctx.fillRect(px-35*s,py-28*s,5*s,1.5*s);ctx.fillRect(px-19*s,py-28*s,5*s,1.5*s);ctx.fillRect(px-3*s,py-28*s,5*s,1.5*s);
+// MAN-style twin rear and front axles
+for(const ox of [-27,18,36]){ctx.fillStyle='#111817';ctx.beginPath();ctx.arc(px+ox*s,py+8*s,12*s,0,7);ctx.fill();ctx.fillStyle='#656c69';ctx.beginPath();ctx.arc(px+ox*s,py+8*s,7*s,0,7);ctx.fill();ctx.fillStyle='#d4d3c7';ctx.beginPath();ctx.arc(px+ox*s,py+8*s,3*s,0,7);ctx.fill()}
 if(spraying&&running&&water>0&&!won){ctx.strokeStyle='#91e8f4';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px+17,py-18);ctx.quadraticCurveTo(w*.48,h*.56,aimX*w,aimY*h);ctx.stroke();for(let i=0;i<15;i++){const q=(i/15+((t%800)/800))%1;particles.push({x:px+17+(aimX*w-px-17)*q+(Math.random()-.5)*7,y:py-18+(aimY*h-py+18)*q+(Math.random()-.5)*7,life:.2+Math.random()*.3})}}
 for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=.025;if(p.life<=0){particles.splice(i,1);continue}ctx.globalAlpha=Math.min(1,p.life*3);ctx.fillStyle='#a5f2fa';ctx.beginPath();ctx.arc(p.x,p.y,2.1,0,7);ctx.fill();ctx.globalAlpha=1}
 if(running&&!won){const hit=fires.find(f=>!f.out&&Math.hypot(f.x*w-aimX*w,(f.y*h)-aimY*h)<Math.min(w,h)*.12);if(spraying&&hit){hit.health=(hit.health||100)-.45;fire=Math.max(0,fire-.13);if(hit.health<=0){hit.out=true;show('FOCOLAIO SPENTO · OTTIMO LAVORO');}}if(spraying){water=Math.max(0,water-.11);if(water===0){spraying=false;show('RISERVA ESAURITA · RIENTRA ALL’AUTOBOTTE')}}else water=Math.min(100,water+.035);const left=fires.filter(f=>!f.out).length;ui.targets.textContent=left;if(!left){won=true;show('MISSIONE COMPLETATA · BOSCO IN SALVO!')}}ui.fire.textContent=Math.round(fire)+'%';ui.water.textContent=Math.round(water)+'%';ui.fireBar.style.width=fire+'%';ui.waterBar.style.width=water+'%';requestAnimationFrame(draw)}function show(txt){ui.toast.textContent=txt;ui.toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>ui.toast.classList.remove('show'),2100)}function aim(e){const r=canvas.getBoundingClientRect();aimX=Math.max(.08,Math.min(.98,(e.clientX-r.left)/r.width));aimY=Math.max(.2,Math.min(.78,(e.clientY-r.top)/r.height))}canvas.addEventListener('pointermove',aim);canvas.addEventListener('pointerdown',e=>{aim(e);if(running){spraying=true;canvas.setPointerCapture(e.pointerId)}});canvas.addEventListener('pointerup',()=>spraying=false);canvas.addEventListener('pointercancel',()=>spraying=false);ui.start.addEventListener('click',()=>{if(won){fires.forEach(f=>{f.out=false;f.health=100});water=100;fire=72;won=false;playerX=.19;ui.start.textContent='AVVIA LA MISSIONE ↗';show('NUOVA MISSIONE PRONTA')}else{running=!running;ui.start.textContent=running?'MISSIONE IN CORSO':'RIPRENDI LA MISSIONE';show(running?'SQUADRA 115 · INIZIO INTERVENTO':'PAUSA OPERATIVA')}});function key(e,on){if(['ArrowLeft','ArrowRight',' ','a','d','A','D'].includes(e.key))e.preventDefault();if(!on)return;if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')playerX=Math.max(.08,playerX-.025);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')playerX=Math.min(.52,playerX+.025);if(e.key===' ')spraying=true}addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>{if(e.key===' ')spraying=false});function hold(id,dir){const b=document.querySelector(id);b.addEventListener('pointerdown',e=>{e.preventDefault();playerX=Math.max(.08,Math.min(.52,playerX+dir*.06))})}hold('#leftBtn',-1);hold('#rightBtn',1);const spray=document.querySelector('#sprayBtn');spray.addEventListener('pointerdown',e=>{e.preventDefault();spraying=true});spray.addEventListener('pointerup',()=>spraying=false);spray.addEventListener('pointercancel',()=>spraying=false);document.querySelector('#soundBtn').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent=sound?'♪':'♫';show(sound?'AUDIO ATTIVO':'AUDIO DISATTIVATO')});canvas.dataset.ready='true';resize();requestAnimationFrame(draw)})();
